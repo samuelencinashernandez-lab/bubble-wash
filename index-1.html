@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Wash ERP - Sistema de Gestión</title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIkJ1YmJsZSBXYXNoIEVSUCIsCiAgInNob3J0X25hbWUiOiAiQnViYmxlIFdhc2giLAogICJkZXNjcmlwdGlvbiI6ICJTaXN0ZW1hIGRlIEdlc3Rpw7NuIHBhcmEgTGF2YW5kZXLDrWEiLAogICJzdGFydF91cmwiOiAiLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzY2N2VlYSIsCiAgInRoZW1lX2NvbG9yIjogIiM2NjdlZWEiLAogICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTkyIDE5MiclM0UlM0NkZWZzJTNFJTNDbGluZWFyR3JhZGllbnQgaWQ9J2dyYWQnIHgxPScwJTI1JyB5MT0nMCUyNScgeDI9JzEwMCUyNScgeTI9JzEwMCUyNSclM0UlM0NzdG9wIG9mZnNldD0nMCUyNScgc3R5bGU9J3N0b3AtY29sb3I6JTIzNjY3ZWVhO3N0b3Atb3BhY2l0eToxJyAvJTNFJTNDc3RvcCBvZmZzZXQ9JzEwMCUyNScgc3R5bGU9J3N0b3AtY29sb3I6JTIzNzY0YmEyO3N0b3Atb3BhY2l0eToxJyAvJTNFJTNDL2xpbmVhckdyYWRpZW50JTNFJTNDL2RlZnMlM0UlM0NyZWN0IHdpZHRoPScxOTInIGhlaWdodD0nMTkyJyBmaWxsPSd1cmwoJTIzZ3JhZCknLyUzRSUzQ2NpcmNsZSBjeD0nOTYnIGN5PSc3Nicgcj0nMzUnIGZpbGw9J3doaXRlJyBvcGFjaXR5PScwLjknLyUzRSUzQ2NpcmNsZSBjeD0nNzUnIGN5PScxMTAnIHI9JzI1JyBmaWxsPSd3aGl0ZScgb3BhY2l0eT0nMC43Jy8lM0UlM0NjaXJjbGUgY3g9JzExNycgY3k9JzExMCcgcj0nMjUnIGZpbGw9J3doaXRlJyBvcGFjaXR5PScwLjcnLyUzRSUzQ3RleHQgeD0nOTYnIHk9JzE2NScgZm9udC1mYW1pbHk9J0FyaWFsJyBmb250LXNpemU9JzE0JyBmb250LXdlaWdodD0nYm9sZCcgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnJTNFQlVCQkxFJTNDL3RleHQlM0UlM0Mvc3ZnJTNFIiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwKICAgICAgInB1cnBvc2UiOiAiYW55IgogICAgfSwKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDUxMiA1MTInJTNFJTNDZGVmcyUzRSUzQ2xpbmVhckdyYWRpZW50IGlkPSdncmFkJyB4MT0nMCUyNScgeTE9JzAlMjUnIHgyPScxMDAlMjUnIHkyPScxMDAlMjUnJTNFJTNDc3RvcCBvZmZzZXQ9JzAlMjUnIHN0eWxlPSdzdG9wLWNvbG9yOiUyMzY2N2VlYTtzdG9wLW9wYWNpdHk6MScgLyUzRSUzQ3N0b3Agb2Zmc2V0PScxMDAlMjUnIHN0eWxlPSdzdG9wLWNvbG9yOiUyMzc2NGJhMjtzdG9wLW9wYWNpdHk6MScgLyUzRSUzQy9saW5lYXJHcmFkaWVudCUzRSUzQy9kZWZzJTNFJTNDcmVjdCB3aWR0aD0nNTEyJyBoZWlnaHQ9JzUxMicgZmlsbD0ndXJsKCUyM2dyYWQpJy8lM0UlM0NjaXJjbGUgY3g9JzI1NicgY3k9JzIwMCcgcj0nOTAnIGZpbGw9J3doaXRlJyBvcGFjaXR5PScwLjknLyUzRSUzQ2NpcmNsZSBjeD0nMjAwJyBjeT0nMjkwJyByPSc2NScgZmlsbD0nd2hpdGUnIG9wYWNpdHk9JzAuNycvJTNFJTNDY2lyY2xlIGN4PSczMTInIGN5PScyOTAnIHI9JzY1JyBmaWxsPSd3aGl0ZScgb3BhY2l0eT0nMC43Jy8lM0UlM0N0ZXh0IHg9JzI1NicgeT0nNDQwJyBmb250LWZhbWlseT0nQXJpYWwnIGZvbnQtc2l6ZT0nMzYnIGZvbnQtd2VpZ2h0PSdib2xkJyBmaWxsPSd3aGl0ZScgdGV4dC1hbmNob3I9J21pZGRsZSclM0VCVUJCTEUgV0FTSCUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIsCiAgICAgICJwdXJwb3NlIjogIm1hc2thYmxlIgogICAgfQogIF0sCiAgImNhdGVnb3JpZXMiOiBbImJ1c2luZXNzIiwgInByb2R1Y3Rpdml0eSJdLAogICJzY3JlZW5zaG90cyI6IFtdLAogICJyZWxhdGVkX2FwcGxpY2F0aW9ucyI6IFtdLAogICJwcmVmZXJfcmVsYXRlZF9hcHBsaWNhdGlvbnMiOiBmYWxzZQp9Cg==">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bubble Wash">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos personalizados para la identidad Bubble Wash */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .bubble {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: transform 0.2s;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-btn {
+            transition: all 0.3s;
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        input, select, textarea {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 16px;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Estilos para impresión de tickets */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #ticketPrint, #ticketPrint * {
+                visibility: visible;
+            }
+            #ticketPrint {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 80mm;
+            }
+        }
+
+        .ticket-thermal {
+            width: 80mm;
+            background: white;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        .servicio-item {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .badge-lealtad {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .stock-alert {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .logo-container {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-mini {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Estilos para indicador de sincronización */
+        .sync-indicator {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .sync-indicator.syncing {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .sync-indicator.success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .sync-indicator.error {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .sync-spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid currentColor;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .install-prompt {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            max-width: 90%;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- PANTALLA DE LOGIN -->
+    <div id="loginScreen" class="flex items-center justify-center min-h-screen p-4">
+        <div class="card w-full max-w-md p-8">
+            <div class="text-center mb-8">
+                <div class="flex justify-center mb-4">
+                    <!-- Logo Placeholder - Aquí puedes agregar tu logo -->
+                    <div id="logoLogin" class="logo-container">
+                        <div class="w-20 h-20 bg-blue-500 rounded-full bubble"></div>
+                        <div class="w-16 h-16 bg-cyan-400 rounded-full bubble ml-2 mt-4"></div>
+                    </div>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800">BUBBLE WASH</h1>
+                <p class="text-gray-600 mt-2">Sistema ERP - Lavandería</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Usuario</label>
+                    <input type="text" id="loginUser" placeholder="admin" class="w-full" value="admin">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Contraseña</label>
+                    <input type="password" id="loginPass" placeholder="admin" class="w-full" value="admin">
+                </div>
+                <button onclick="login()" class="w-full btn-primary text-white font-bold py-4 rounded-xl">
+                    Ingresar al Sistema
+                </button>
+                <p id="loginError" class="text-red-500 text-sm text-center hidden">Usuario o contraseña incorrectos</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="mainApp" class="hidden">
+        <!-- HEADER -->
+        <div class="bg-white shadow-lg sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                <div class="flex items-center">
+                    <!-- Logo Placeholder - Aquí puedes agregar tu logo -->
+                    <div id="logoHeader" class="logo-mini">
+                        <div class="w-10 h-10 bg-blue-500 rounded-full"></div>
+                        <div class="w-8 h-8 bg-cyan-400 rounded-full -ml-2"></div>
+                    </div>
+                    <h1 class="ml-3 text-xl font-bold text-gray-800">Bubble Wash ERP</h1>
+                </div>
+                <button onclick="logout()" class="text-sm bg-red-500 text-white px-4 py-2 rounded-lg">
+                    Salir
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTENIDO -->
+        <div class="max-w-7xl mx-auto p-4 pb-24">
+            
+            <!-- SECCIÓN: DASHBOARD -->
+            <div id="sectionDashboard" class="section">
+                <div class="card p-6 mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">📊 Dashboard</h2>
+                    
+                    <!-- Tarjetas de Resumen -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-gradient-to-r from-green-400 to-green-600 p-6 rounded-xl text-white">
+                            <p class="text-sm opacity-90">Ventas de Hoy</p>
+                            <p class="text-3xl font-bold" id="ventasHoy">$0.00</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-blue-400 to-blue-600 p-6 rounded-xl text-white">
+                            <p class="text-sm opacity-90">Utilidad del Mes</p>
+                            <p class="text-3xl font-bold" id="utilidadMes">$0.00</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-purple-400 to-purple-600 p-6 rounded-xl text-white">
+                            <p class="text-sm opacity-90">Gasto en Insumos</p>
+                            <p class="text-3xl font-bold" id="gastoInsumos">$0.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Gráfica -->
+                    <div class="bg-gray-50 p-6 rounded-xl mb-6">
+                        <h3 class="font-bold text-gray-800 mb-4">Ingresos vs Egresos (Mensual)</h3>
+                        <canvas id="chartMensual" width="400" height="200"></canvas>
+                    </div>
+
+                    <!-- Historial Filtrable -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-gray-800">Historial de Transacciones</h3>
+                            <select id="filtroMes" onchange="updateDashboard()" class="text-sm">
+                                <option value="">Todos los meses</option>
+                            </select>
+                        </div>
+                        <div id="historialTabla" class="overflow-x-auto"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: NUEVA VENTA -->
+            <div id="sectionVentas" class="section hidden">
+                <div class="card p-6 mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">💰 Nueva Venta</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Información del Folio -->
+                        <div class="bg-blue-50 p-4 rounded-xl">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Número de Folio</label>
+                                    <input type="text" id="ventaFolio" class="w-40 text-center font-bold text-lg" placeholder="001">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Fecha</label>
+                                    <input type="date" id="ventaFecha" class="w-40">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Selección de Cliente -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Cliente</label>
+                            <div class="flex gap-2">
+                                <select id="ventaClienteSelect" onchange="seleccionarCliente()" class="flex-1">
+                                    <option value="">Seleccionar cliente existente...</option>
+                                    <option value="_nuevo">➕ Nuevo Cliente</option>
+                                </select>
+                                <button onclick="mostrarFormCliente()" class="bg-green-500 text-white px-4 py-2 rounded-lg font-semibold">
+                                    + Cliente
+                                </button>
+                            </div>
+                            <div id="infoCliente" class="hidden mt-2 p-3 bg-green-50 rounded-lg border-2 border-green-200">
+                                <!-- Info del cliente seleccionado -->
+                            </div>
+                        </div>
+
+                        <!-- Formulario Nuevo Cliente (oculto por defecto) -->
+                        <div id="formNuevoCliente" class="hidden border-2 border-blue-200 bg-blue-50 p-4 rounded-xl">
+                            <h3 class="font-bold text-gray-800 mb-3">Nuevo Cliente</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nombre Completo *</label>
+                                    <input type="text" id="nuevoClienteNombre" placeholder="Ej: Juan Pérez" class="w-full">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Teléfono *</label>
+                                    <input type="tel" id="nuevoClienteTel" placeholder="Ej: 2281234567" class="w-full">
+                                </div>
+                            </div>
+                            <div class="flex gap-2 mt-3">
+                                <button onclick="guardarNuevoCliente()" class="flex-1 bg-green-500 text-white font-bold py-2 rounded-lg">
+                                    Guardar Cliente
+                                </button>
+                                <button onclick="cancelarNuevoCliente()" class="flex-1 bg-gray-500 text-white font-bold py-2 rounded-lg">
+                                    Cancelar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Servicios -->
+                        <div class="border-2 border-gray-200 p-4 rounded-xl">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="font-bold text-gray-800">Servicios</h3>
+                                <button onclick="agregarServicio()" class="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold text-sm">
+                                    ➕ Agregar Servicio
+                                </button>
+                            </div>
+                            <div id="listaServicios">
+                                <!-- Servicios se agregarán aquí dinámicamente -->
+                            </div>
+                        </div>
+
+                        <!-- Bolsas por Ticket -->
+                        <div class="bg-yellow-50 border-2 border-yellow-300 p-4 rounded-xl">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Bolsas por Ticket</label>
+                                    <p class="text-xs text-gray-600">Se descontarán automáticamente del inventario</p>
+                                </div>
+                                <input type="number" id="ventaBolsas" value="1" min="0" step="1" 
+                                       class="w-20 text-center font-bold text-lg">
+                            </div>
+                        </div>
+
+                        <!-- Total y Estado -->
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-6 rounded-xl text-white">
+                            <div class="flex justify-between items-center mb-4">
+                                <div>
+                                    <p class="text-sm opacity-90">Total de la Venta:</p>
+                                    <p class="text-4xl font-bold" id="totalVenta">$0.00</p>
+                                </div>
+                                <div class="text-right">
+                                    <label class="block text-sm opacity-90 mb-2">Estado</label>
+                                    <select id="ventaEstado" class="bg-white text-gray-800 px-4 py-2 rounded-lg font-semibold">
+                                        <option value="Pendiente">📋 Pendiente</option>
+                                        <option value="En Proceso">⏳ En Proceso</option>
+                                        <option value="Listo">✅ Listo</option>
+                                        <option value="Entregado">📦 Entregado</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-2">
+                                <button onclick="guardarVenta(false)" class="flex-1 bg-white text-blue-600 font-bold py-4 rounded-xl">
+                                    💾 Guardar Venta
+                                </button>
+                                <button onclick="guardarVenta(true)" class="flex-1 bg-green-500 text-white font-bold py-4 rounded-xl">
+                                    🖨️ Guardar e Imprimir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: CLIENTES -->
+            <div id="sectionClientes" class="section hidden">
+                <div class="card p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">👥 Gestión de Clientes</h2>
+                    
+                    <div class="mb-4">
+                        <input type="text" id="buscarCliente" placeholder="🔍 Buscar cliente por nombre o teléfono..." 
+                               class="w-full" onkeyup="filtrarClientes()">
+                    </div>
+
+                    <div id="listaClientes" class="space-y-3">
+                        <!-- Clientes se cargarán aquí -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: PEDIDOS PENDIENTES -->
+            <div id="sectionPendientes" class="section hidden">
+                <div class="card p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">📋 Pedidos Pendientes</h2>
+                    
+                    <div class="space-y-3" id="listaPendientes">
+                        <!-- Pedidos pendientes se cargarán aquí -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: INVENTARIO -->
+            <div id="sectionInventario" class="section hidden">
+                <div class="card p-6 mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">📦 Control de Inventario</h2>
+                    
+                    <!-- Tarjetas de Stock -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-blue-50 p-6 rounded-xl border-2 border-blue-200">
+                            <div class="flex justify-between items-start mb-2">
+                                <p class="text-sm text-gray-600 font-semibold">Jabón Líquido</p>
+                                <span id="alertaJabon" class="hidden text-red-500 font-bold stock-alert">⚠️</span>
+                            </div>
+                            <p class="text-3xl font-bold text-blue-600"><span id="stockJabon">10000</span> ml</p>
+                            <p class="text-xs text-gray-500 mt-2">📉 <span id="displayJabonPorKg">21</span>ml por kg de ropa</p>
+                        </div>
+                        
+                        <div class="bg-cyan-50 p-6 rounded-xl border-2 border-cyan-200">
+                            <div class="flex justify-between items-start mb-2">
+                                <p class="text-sm text-gray-600 font-semibold">Suavizante</p>
+                                <span id="alertaSuavizante" class="hidden text-red-500 font-bold stock-alert">⚠️</span>
+                            </div>
+                            <p class="text-3xl font-bold text-cyan-600"><span id="stockSuavizante">5000</span> ml</p>
+                            <p class="text-xs text-gray-500 mt-2">📉 <span id="displaySuavizantePorKg">10</span>ml por kg de ropa</p>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-6 rounded-xl border-2 border-purple-200">
+                            <div class="flex justify-between items-start mb-2">
+                                <p class="text-sm text-gray-600 font-semibold">Reforzador</p>
+                                <span id="alertaReforzador" class="hidden text-red-500 font-bold stock-alert">⚠️</span>
+                            </div>
+                            <p class="text-3xl font-bold text-purple-600"><span id="stockReforzador">3000</span> ml</p>
+                            <p class="text-xs text-gray-500 mt-2">💪 <span id="displayReforzadorPorPrenda">2</span>ml por prenda</p>
+                        </div>
+                        
+                        <div class="bg-green-50 p-6 rounded-xl border-2 border-green-200">
+                            <div class="flex justify-between items-start mb-2">
+                                <p class="text-sm text-gray-600 font-semibold">Bolsas</p>
+                                <span id="alertaBolsas" class="hidden text-red-500 font-bold stock-alert">⚠️</span>
+                            </div>
+                            <p class="text-3xl font-bold text-green-600"><span id="stockBolsas">100</span> pzas</p>
+                            <p class="text-xs text-gray-500 mt-2">📉 1 bolsa por ticket</p>
+                        </div>
+                    </div>
+
+                    <!-- Formulario Agregar Insumo -->
+                    <div class="border-2 border-green-200 bg-green-50 p-4 rounded-xl mb-6">
+                        <h3 class="font-bold text-gray-800 mb-4">➕ Agregar Insumo (Compra)</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Tipo de Insumo</label>
+                                <select id="insumoTipo" class="w-full">
+                                    <option value="Jabón">Jabón Líquido (ml)</option>
+                                    <option value="Suavizante">Suavizante (ml)</option>
+                                    <option value="Reforzador">Reforzador (ml)</option>
+                                    <option value="Bolsas">Bolsas (piezas)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Cantidad</label>
+                                <input type="number" id="insumoCantidad" placeholder="1000" class="w-full">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Costo de Compra ($)</label>
+                                <input type="number" id="insumoCosto" step="0.01" placeholder="150.00" class="w-full">
+                            </div>
+                        </div>
+
+                        <button onclick="agregarInsumo()" class="w-full mt-4 bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-xl">
+                            ✅ Agregar al Inventario
+                        </button>
+                    </div>
+
+                    <!-- Formulario Descontar Insumo -->
+                    <div class="border-2 border-red-200 bg-red-50 p-4 rounded-xl mb-6">
+                        <h3 class="font-bold text-gray-800 mb-2">➖ Descontar Insumo (Error/Accidente)</h3>
+                        <p class="text-sm text-gray-600 mb-4">Usa esta opción cuando necesites ajustar el inventario por pérdidas, derrames o errores de conteo</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Tipo de Insumo</label>
+                                <select id="insumoDescontarTipo" class="w-full">
+                                    <option value="Jabón">Jabón Líquido (ml)</option>
+                                    <option value="Suavizante">Suavizante (ml)</option>
+                                    <option value="Reforzador">Reforzador (ml)</option>
+                                    <option value="Bolsas">Bolsas (piezas)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Cantidad a Descontar</label>
+                                <input type="number" id="insumoDescontarCantidad" placeholder="100" class="w-full">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Motivo</label>
+                                <input type="text" id="insumoDescontarMotivo" placeholder="Ej: Derrame, Error de conteo" class="w-full">
+                            </div>
+                        </div>
+
+                        <button onclick="descontarInsumoManual()" class="w-full mt-4 bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-xl">
+                            ⚠️ Descontar del Inventario
+                        </button>
+                    </div>
+
+                    <!-- Historial de Movimientos de Inventario -->
+                    <div class="mt-6">
+                        <h3 class="font-bold text-gray-800 mb-3">📋 Últimos Movimientos</h3>
+                        <div id="historialInventario" class="space-y-2">
+                            <!-- Se llenará dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: GASTOS -->
+            <div id="sectionGastos" class="section hidden">
+                <div class="card p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">💸 Registrar Gasto</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Fecha del Gasto</label>
+                            <input type="date" id="gastoFecha" class="w-full">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Concepto</label>
+                            <input type="text" id="gastoConcepto" placeholder="Ej: Luz, Agua, Renta" class="w-full">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Monto ($)</label>
+                            <input type="number" id="gastoMonto" step="0.01" placeholder="0.00" class="w-full">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Categoría</label>
+                            <select id="gastoCategoria" class="w-full">
+                                <option value="Servicios">Servicios (Luz, Agua, Gas)</option>
+                                <option value="Renta">Renta</option>
+                                <option value="Mantenimiento">Mantenimiento</option>
+                                <option value="Insumos">Insumos</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+
+                        <button onclick="guardarGasto()" class="w-full btn-primary text-white font-bold py-4 rounded-xl">
+                            💾 Guardar Gasto
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: CONFIGURACIÓN -->
+            <div id="sectionConfig" class="section hidden">
+                <div class="card p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">⚙️ Configuración</h2>
+                    
+                    <!-- Tabs de configuración -->
+                    <div class="flex gap-2 mb-6 overflow-x-auto">
+                        <button onclick="showConfigTab('general')" id="configTabGeneral" class="px-4 py-2 bg-purple-100 text-purple-700 rounded-lg font-semibold whitespace-nowrap">
+                            🛠️ General
+                        </button>
+                        <button onclick="showConfigTab('sync')" id="configTabSync" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-semibold whitespace-nowrap">
+                            ☁️ Sincronización
+                        </button>
+                    </div>
+
+                    <!-- Tab General -->
+                    <div id="configTabContentGeneral">
+                    
+                    <div class="space-y-6">
+                        <!-- Configuración de Logo -->
+                        <div class="border-2 border-purple-200 bg-purple-50 p-6 rounded-xl">
+                            <h3 class="font-bold text-gray-800 mb-4">🎨 Logo del Negocio</h3>
+                            <p class="text-sm text-gray-600 mb-4">Sube tu logo para personalizar el sistema (recomendado: PNG o JPG, máx 500KB)</p>
+                            
+                            <div class="flex flex-col items-center gap-4">
+                                <div id="logoPreview" class="w-32 h-32 border-4 border-dashed border-purple-300 rounded-xl flex items-center justify-center bg-white">
+                                    <span class="text-gray-400 text-sm text-center">Vista previa<br>del logo</span>
+                                </div>
+                                
+                                <label class="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 rounded-xl text-center cursor-pointer">
+                                    📤 Subir Logo
+                                    <input type="file" id="uploadLogo" accept="image/png,image/jpeg,image/jpg" onchange="cargarLogo(event)" class="hidden">
+                                </label>
+                                
+                                <button onclick="eliminarLogo()" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 rounded-xl">
+                                    🗑️ Eliminar Logo
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Configuración de Consumo -->
+                        <div class="border-2 border-blue-200 bg-blue-50 p-6 rounded-xl">
+                            <h3 class="font-bold text-gray-800 mb-4">⚙️ Configuración de Consumo Automático</h3>
+                            <p class="text-sm text-gray-600 mb-4">Ajusta cuánto se descuenta automáticamente por cada operación</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Jabón por Kg (ml)</label>
+                                    <input type="number" id="configJabonPorKg" value="21" min="0" step="1" class="w-full">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Suavizante por Kg (ml)</label>
+                                    <input type="number" id="configSuavizantePorKg" value="10" min="0" step="1" class="w-full">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Reforzador por Prenda (ml)</label>
+                                    <input type="number" id="configReforzadorPorPrenda" value="2" min="0" step="0.1" class="w-full">
+                                    <p class="text-xs text-gray-500 mt-1">Aprox. 2 atomizaciones</p>
+                                </div>
+                            </div>
+                            
+                            <button onclick="guardarConfigConsumo()" class="w-full mt-4 bg-blue-500 text-white font-bold py-3 rounded-xl">
+                                💾 Guardar Configuración
+                            </button>
+                        </div>
+
+                        <!-- Backup y Restauración -->
+                        <div class="border-2 border-yellow-400 bg-yellow-50 p-6 rounded-xl">
+                            <h3 class="font-bold text-gray-800 mb-4 flex items-center">
+                                <span class="text-2xl mr-2">⚠️</span>
+                                Sistema de Respaldo (IMPORTANTE)
+                            </h3>
+                            <p class="text-sm text-gray-600 mb-4">Descarga tus datos periódicamente para evitar pérdida de información</p>
+                            
+                            <div class="space-y-3">
+                                <button onclick="descargarBackup()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl">
+                                    📥 Descargar Respaldo (JSON)
+                                </button>
+                                
+                                <div>
+                                    <label class="block w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 rounded-xl text-center cursor-pointer">
+                                        📤 Subir Respaldo
+                                        <input type="file" id="subirBackup" accept=".json" onchange="restaurarBackup(event)" class="hidden">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cambiar Contraseña -->
+                        <div class="border-2 border-gray-200 p-6 rounded-xl">
+                            <h3 class="font-bold text-gray-800 mb-4">🔐 Cambiar Contraseña</h3>
+                            
+                            <div class="space-y-3">
+                                <input type="password" id="nuevaPass" placeholder="Nueva contraseña" class="w-full">
+                                <button onclick="cambiarPassword()" class="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 rounded-xl">
+                                    Actualizar Contraseña
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Resetear Datos -->
+                        <div class="border-2 border-red-200 bg-red-50 p-6 rounded-xl">
+                            <h3 class="font-bold text-gray-800 mb-4">🗑️ Zona Peligrosa</h3>
+                            <p class="text-sm text-gray-600 mb-4">Esta acción eliminará todos los datos permanentemente</p>
+                            <button onclick="resetearDatos()" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-xl">
+                                Resetear Todos los Datos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NAVEGACIÓN INFERIOR -->
+        <div class="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t-2 border-gray-200">
+            <div class="flex justify-around py-2 text-xs">
+                <button onclick="showSection('Dashboard')" class="nav-btn flex flex-col items-center px-2 py-1 rounded-lg active">
+                    <span class="text-xl mb-1">📊</span>
+                    <span>Inicio</span>
+                </button>
+                <button onclick="showSection('Ventas')" class="nav-btn flex flex-col items-center px-2 py-1 rounded-lg">
+                    <span class="text-xl mb-1">💰</span>
+                    <span>Ventas</span>
+                </button>
+                <button onclick="showSection('Clientes')" class="nav-btn flex flex-col items-center px-2 py-1 rounded-lg">
+                    <span class="text-xl mb-1">👥</span>
+                    <span>Clientes</span>
+                </button>
+                <button onclick="showSection('Pendientes')" class="nav-btn flex flex-col items-center px-2 py-1 rounded-lg">
+                    <span class="text-xl mb-1">📋</span>
+                    <span>Pendientes</span>
+                </button>
+                <button onclick="showSection('Inventario')" class="nav-btn flex flex-col items-center px-2 py-1 rounded-lg">
+                    <span class="text-xl mb-1">📦</span>
+                    <span>Inventario</span>
+                </button>
+                <button onclick="showSection('Gastos')" class="nav-btn flex flex-col items-center px-2 py-1 rounded-lg">
+                    <span class="text-xl mb-1">💸</span>
+                    <span>Gastos</span>
+                </button>
+                <button onclick="showSection('Config')" class="nav-btn flex flex-col items-center px-2 py-1 rounded-lg">
+                    <span class="text-xl mb-1">⚙️</span>
+                    <span>Config</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÁREA DE IMPRESIÓN (OCULTA) -->
+    <div id="ticketPrint" style="display:none;"></div>
+
+    <script>
+        // ============================================
+        // CONFIGURACIÓN INICIAL Y DATOS
+        // ============================================
+        
+        function initializeData() {
+            if (!localStorage.getItem('bubbleWashData')) {
+                const initialData = {
+                    ventas: [],
+                    gastos: [],
+                    clientes: [],
+                    inventario: {
+                        jabon: 10000,
+                        suavizante: 5000,
+                        reforzador: 3000,
+                        bolsas: 100
+                    },
+                    movimientosInventario: [],
+                    config: {
+                        user: 'admin',
+                        pass: 'admin',
+                        ultimoFolio: 0,
+                        jabonPorKg: 21,
+                        suavizantePorKg: 10,
+                        reforzadorPorPrenda: 2,
+                        logoBase64: null
+                    }
+                };
+                localStorage.setItem('bubbleWashData', JSON.stringify(initialData));
+            } else {
+                const data = getData();
+                if (!data.inventario.reforzador) data.inventario.reforzador = 3000;
+                if (!data.inventario.bolsas) data.inventario.bolsas = 100;
+                if (!data.movimientosInventario) data.movimientosInventario = [];
+                if (!data.config.jabonPorKg) data.config.jabonPorKg = 21;
+                if (!data.config.suavizantePorKg) data.config.suavizantePorKg = 10;
+                if (!data.config.reforzadorPorPrenda) data.config.reforzadorPorPrenda = 2;
+                if (!data.config.logoBase64) data.config.logoBase64 = null;
+                saveData(data);
+            }
+        }
+
+        const SERVICIOS_LAVADO = [
+            'Lavado General', 'Lavado Express', 'Ropa Extra Sucia', 
+            'Blancos', 'Mantelería', 'Secado'
+        ];
+
+        const SERVICIOS_CON_REFORZADOR = [
+            'Chamarra Sencilla', 'Chamarra Delicada', 'Prenda Manchas Difíciles',
+            'Planchado', 'Lavado de Tenis', 'Frazada',
+            'Edredón King Size', 'Edredón Matrimonial', 'Edredón Individual'
+        ];
+
+        const CATALOGO_SERVICIOS = [
+            {categoria: 'Por Kilo', servicios: [
+                {nombre: 'Lavado General', precio: 16.50, unidad: 'kg'},
+                {nombre: 'Secado', precio: 14.50, unidad: 'kg'},
+                {nombre: 'Lavado Express', precio: 20.00, unidad: 'kg'},
+                {nombre: 'Ropa Extra Sucia', precio: 22.00, unidad: 'kg'},
+                {nombre: 'Blancos', precio: 18.00, unidad: 'kg'},
+                {nombre: 'Mantelería', precio: 60.00, unidad: 'kg'}
+            ]},
+            {categoria: 'Por Pieza', servicios: [
+                {nombre: 'Chamarra Sencilla', precio: 18.00, unidad: 'pieza'},
+                {nombre: 'Chamarra Delicada', precio: 22.00, unidad: 'pieza'},
+                {nombre: 'Prenda Manchas Difíciles', precio: 12.00, unidad: 'pieza'},
+                {nombre: 'Planchado', precio: 15.00, unidad: 'pieza'},
+                {nombre: 'Lavado de Tenis', precio: 70.00, unidad: 'par'},
+                {nombre: 'Frazada', precio: 35.00, unidad: 'pieza'}
+            ]},
+            {categoria: 'Edredones', servicios: [
+                {nombre: 'Edredón King Size', precio: 95.00, unidad: 'pieza'},
+                {nombre: 'Edredón Matrimonial', precio: 75.00, unidad: 'pieza'},
+                {nombre: 'Edredón Individual', precio: 70.00, unidad: 'pieza'}
+            ]}
+        ];
+
+        let serviciosActuales = [];
+        let clienteSeleccionado = null;
+
+        function getData() {
+            return JSON.parse(localStorage.getItem('bubbleWashData'));
+        }
+
+        function saveData(data) {
+            localStorage.setItem('bubbleWashData', JSON.stringify(data));
+        }
+
+        // ============================================
+        // FUNCIONES DE LOGO
+        // ============================================
+        
+        function cargarLogo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 500000) {
+                alert('⚠️ El archivo es muy grande. Máximo 500KB');
+                return;
+            }
+            
+            if (!file.type.match('image/png') && !file.type.match('image/jpeg') && !file.type.match('image/jpg')) {
+                alert('⚠️ Solo se permiten archivos PNG o JPG');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64 = e.target.result;
+                const data = getData();
+                data.config.logoBase64 = base64;
+                saveData(data);
+                actualizarLogos();
+                alert('✅ Logo cargado exitosamente!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function eliminarLogo() {
+            if (!confirm('¿Eliminar el logo actual?')) return;
+            const data = getData();
+            data.config.logoBase64 = null;
+            saveData(data);
+            actualizarLogos();
+            alert('✅ Logo eliminado');
+        }
+
+        function actualizarLogos() {
+            const data = getData();
+            const logoBase64 = data.config.logoBase64;
+            
+            const preview = document.getElementById('logoPreview');
+            if (logoBase64) {
+                preview.innerHTML = `<img src="${logoBase64}" class="w-full h-full object-contain rounded-xl">`;
+            } else {
+                preview.innerHTML = '<span class="text-gray-400 text-sm text-center">Vista previa<br>del logo</span>';
+            }
+            
+            const logoHeader = document.getElementById('logoHeader');
+            if (logoBase64) {
+                logoHeader.innerHTML = `<img src="${logoBase64}" class="w-10 h-10 object-contain">`;
+            } else {
+                logoHeader.innerHTML = `
+                    <div class="w-10 h-10 bg-blue-500 rounded-full"></div>
+                    <div class="w-8 h-8 bg-cyan-400 rounded-full -ml-2"></div>
+                `;
+            }
+            
+            const logoLogin = document.getElementById('logoLogin');
+            if (logoBase64) {
+                logoLogin.innerHTML = `<img src="${logoBase64}" class="w-20 h-20 object-contain">`;
+            } else {
+                logoLogin.innerHTML = `
+                    <div class="w-20 h-20 bg-blue-500 rounded-full bubble"></div>
+                    <div class="w-16 h-16 bg-cyan-400 rounded-full bubble ml-2 mt-4"></div>
+                `;
+            }
+        }
+
+        // Funciones de autenticación
+        function login() {
+            const data = getData();
+            const user = document.getElementById('loginUser').value;
+            const pass = document.getElementById('loginPass').value;
+            
+            if (user === data.config.user && pass === data.config.pass) {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                document.getElementById('loginError').classList.add('hidden');
+                initApp();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('loginUser').value = 'admin';
+            document.getElementById('loginPass').value = 'admin';
+            document.getElementById('loginError').classList.add('hidden');
+        }
+
+        function initApp() {
+            const data = getData();
+            actualizarLogos();
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('ventaFecha').value = today;
+            document.getElementById('gastoFecha').value = today;
+            document.getElementById('ventaFolio').value = String(data.config.ultimoFolio + 1).padStart(3, '0');
+            document.getElementById('configJabonPorKg').value = data.config.jabonPorKg;
+            document.getElementById('configSuavizantePorKg').value = data.config.suavizantePorKg;
+            document.getElementById('configReforzadorPorPrenda').value = data.config.reforzadorPorPrenda;
+            
+            serviciosActuales = [];
+            agregarServicio();
+            cargarSelectorClientes();
+            updateInventarioDisplay();
+            updateDashboard();
+            poblarFiltroMeses();
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('section' + section).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.nav-btn').classList.add('active');
+            
+            if (section === 'Dashboard') updateDashboard();
+            else if (section === 'Inventario') { updateInventarioDisplay(); cargarHistorialInventario(); }
+            else if (section === 'Clientes') cargarListaClientes();
+            else if (section === 'Pendientes') cargarPedidosPendientes();
+            else if (section === 'Ventas') {
+                const data = getData();
+                document.getElementById('ventaFolio').value = String(data.config.ultimoFolio + 1).padStart(3, '0');
+                serviciosActuales = [];
+                clienteSeleccionado = null;
+                document.getElementById('listaServicios').innerHTML = '';
+                agregarServicio();
+                document.getElementById('infoCliente').classList.add('hidden');
+                document.getElementById('ventaClienteSelect').value = '';
+                document.getElementById('ventaEstado').value = 'Pendiente';
+                document.getElementById('ventaBolsas').value = 1;
+            } else if (section === 'Config') actualizarLogos();
+        }
+
+        // Gestión de clientes
+        function cargarSelectorClientes() {
+            const data = getData();
+            const select = document.getElementById('ventaClienteSelect');
+            while (select.options.length > 2) select.remove(2);
+            data.clientes.forEach(cliente => {
+                const option = document.createElement('option');
+                option.value = cliente.id;
+                option.textContent = `${cliente.nombre} - ${cliente.telefono}`;
+                select.appendChild(option);
+            });
+        }
+
+        function mostrarFormCliente() {
+            document.getElementById('formNuevoCliente').classList.toggle('hidden');
+        }
+
+        function cancelarNuevoCliente() {
+            document.getElementById('formNuevoCliente').classList.add('hidden');
+            document.getElementById('nuevoClienteNombre').value = '';
+            document.getElementById('nuevoClienteTel').value = '';
+        }
+
+        function guardarNuevoCliente() {
+            const nombre = document.getElementById('nuevoClienteNombre').value.trim();
+            const telefono = document.getElementById('nuevoClienteTel').value.trim();
+            if (!nombre || !telefono) { alert('⚠️ Por favor completa nombre y teléfono'); return; }
+            
+            const data = getData();
+            const nuevoCliente = {
+                id: Date.now(), nombre, telefono, visitas: 0, totalGastado: 0,
+                fechaRegistro: new Date().toISOString().split('T')[0]
+            };
+            data.clientes.push(nuevoCliente);
+            saveData(data);
+            cargarSelectorClientes();
+            document.getElementById('ventaClienteSelect').value = nuevoCliente.id;
+            seleccionarCliente();
+            cancelarNuevoCliente();
+            alert('✅ Cliente registrado exitosamente!');
+        }
+
+        function seleccionarCliente() {
+            const select = document.getElementById('ventaClienteSelect');
+            const clienteId = select.value;
+            
+            if (clienteId === '_nuevo') {
+                mostrarFormCliente();
+                clienteSeleccionado = null;
+                document.getElementById('infoCliente').classList.add('hidden');
+                return;
+            }
+            
+            if (!clienteId) {
+                clienteSeleccionado = null;
+                document.getElementById('infoCliente').classList.add('hidden');
+                return;
+            }
+            
+            const data = getData();
+            const cliente = data.clientes.find(c => c.id == clienteId);
+            
+            if (cliente) {
+                clienteSeleccionado = cliente;
+                const infoDiv = document.getElementById('infoCliente');
+                let html = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-800">${cliente.nombre}</p>
+                            <p class="text-sm text-gray-600">📱 ${cliente.telefono}</p>
+                            <p class="text-sm text-gray-600">🛍️ ${cliente.visitas} visitas - Total: $${cliente.totalGastado.toFixed(2)}</p>
+                        </div>
+                `;
+                
+                const proximaVisita = cliente.visitas + 1;
+                if (proximaVisita === 5) {
+                    html += `<div class="bg-yellow-400 text-yellow-900 px-4 py-2 rounded-lg font-bold badge-lealtad">🎁 ¡1 Kilo GRATIS!</div>`;
+                } else if (proximaVisita === 10) {
+                    html += `<div class="bg-purple-500 text-white px-4 py-2 rounded-lg font-bold badge-lealtad">🎉 ¡15% Descuento!</div>`;
+                }
+                
+                html += '</div>';
+                infoDiv.innerHTML = html;
+                infoDiv.classList.remove('hidden');
+            }
+        }
+
+        function cargarListaClientes() {
+            const data = getData();
+            const container = document.getElementById('listaClientes');
+            if (data.clientes.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No hay clientes registrados</p>';
+                return;
+            }
+            
+            let html = '';
+            data.clientes.sort((a, b) => b.visitas - a.visitas).forEach(cliente => {
+                html += `
+                    <div class="bg-gray-50 p-4 rounded-xl border-2 border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <h3 class="font-bold text-gray-800 text-lg">${cliente.nombre}</h3>
+                                <p class="text-sm text-gray-600">📱 ${cliente.telefono}</p>
+                                <div class="flex gap-4 mt-2">
+                                    <span class="text-sm bg-blue-100 text-blue-800 px-3 py-1 rounded-full">🛍️ ${cliente.visitas} visitas</span>
+                                    <span class="text-sm bg-green-100 text-green-800 px-3 py-1 rounded-full">💰 $${cliente.totalGastado.toFixed(2)}</span>
+                                </div>
+                            </div>
+                            ${cliente.visitas >= 5 ? '<span class="text-2xl">⭐</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function filtrarClientes() {
+            const busqueda = document.getElementById('buscarCliente').value.toLowerCase();
+            const data = getData();
+            const container = document.getElementById('listaClientes');
+            const clientesFiltrados = data.clientes.filter(c => 
+                c.nombre.toLowerCase().includes(busqueda) || c.telefono.includes(busqueda)
+            );
+            
+            if (clientesFiltrados.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No se encontraron clientes</p>';
+                return;
+            }
+            
+            let html = '';
+            clientesFiltrados.forEach(cliente => {
+                html += `
+                    <div class="bg-gray-50 p-4 rounded-xl border-2 border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <h3 class="font-bold text-gray-800 text-lg">${cliente.nombre}</h3>
+                                <p class="text-sm text-gray-600">📱 ${cliente.telefono}</p>
+                                <div class="flex gap-4 mt-2">
+                                    <span class="text-sm bg-blue-100 text-blue-800 px-3 py-1 rounded-full">🛍️ ${cliente.visitas} visitas</span>
+                                    <span class="text-sm bg-green-100 text-green-800 px-3 py-1 rounded-full">💰 $${cliente.totalGastado.toFixed(2)}</span>
+                                </div>
+                            </div>
+                            ${cliente.visitas >= 5 ? '<span class="text-2xl">⭐</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // Gestión de servicios
+        function agregarServicio() {
+            const index = serviciosActuales.length;
+            serviciosActuales.push({ id: Date.now() + index, servicio: '', precio: 0, cantidad: 0, unidad: '', subtotal: 0 });
+            renderizarServicios();
+        }
+
+        function renderizarServicios() {
+            const container = document.getElementById('listaServicios');
+            if (serviciosActuales.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No hay servicios agregados</p>';
+                return;
+            }
+            
+            let html = '';
+            serviciosActuales.forEach((servicio, index) => {
+                html += `
+                    <div class="servicio-item">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="font-bold text-gray-700">Servicio ${index + 1}</h4>
+                            ${serviciosActuales.length > 1 ? `<button onclick="eliminarServicio(${index})" class="text-red-500 font-bold">✕</button>` : ''}
+                        </div>
+                        <div class="grid grid-cols-1 gap-3">
+                            <select onchange="actualizarServicio(${index}, this.value)" class="w-full text-sm">
+                                <option value="">Seleccionar servicio...</option>
+                                ${generarOpcionesServicios(servicio.servicio)}
+                            </select>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs text-gray-600 mb-1">Cantidad ${servicio.unidad ? '(' + servicio.unidad + ')' : ''}</label>
+                                    <input type="number" step="0.1" min="0.1" value="${servicio.cantidad || ''}" 
+                                           onchange="actualizarCantidad(${index}, this.value)" placeholder="0" class="w-full text-sm p-2">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-gray-600 mb-1">Subtotal</label>
+                                    <input type="text" value="$${servicio.subtotal.toFixed(2)}" readonly class="w-full text-sm p-2 bg-gray-100 font-bold">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            calcularTotalVenta();
+        }
+
+        function generarOpcionesServicios(servicioSeleccionado) {
+            let html = '';
+            CATALOGO_SERVICIOS.forEach(cat => {
+                html += `<optgroup label="${cat.categoria}">`;
+                cat.servicios.forEach(serv => {
+                    const valor = `${serv.nombre}|${serv.precio}|${serv.unidad}`;
+                    const selected = servicioSeleccionado === serv.nombre ? 'selected' : '';
+                    html += `<option value="${valor}" ${selected}>${serv.nombre} - $${serv.precio}/${serv.unidad}</option>`;
+                });
+                html += '</optgroup>';
+            });
+            return html;
+        }
+
+        function actualizarServicio(index, valor) {
+            if (!valor) return;
+            const [nombre, precio, unidad] = valor.split('|');
+            serviciosActuales[index].servicio = nombre;
+            serviciosActuales[index].precio = parseFloat(precio);
+            serviciosActuales[index].unidad = unidad;
+            serviciosActuales[index].subtotal = serviciosActuales[index].cantidad * parseFloat(precio);
+            renderizarServicios();
+        }
+
+        function actualizarCantidad(index, cantidad) {
+            serviciosActuales[index].cantidad = parseFloat(cantidad) || 0;
+            serviciosActuales[index].subtotal = serviciosActuales[index].cantidad * serviciosActuales[index].precio;
+            renderizarServicios();
+        }
+
+        function eliminarServicio(index) {
+            serviciosActuales.splice(index, 1);
+            renderizarServicios();
+        }
+
+        function calcularTotalVenta() {
+            const total = serviciosActuales.reduce((sum, s) => sum + s.subtotal, 0);
+            document.getElementById('totalVenta').textContent = '$' + total.toFixed(2);
+            return total;
+        }
+
+        // Guardar venta
+        function guardarVenta(imprimir = false) {
+            const data = getData();
+            const folio = document.getElementById('ventaFolio').value;
+            const fecha = document.getElementById('ventaFecha').value;
+            const estado = document.getElementById('ventaEstado').value;
+            const bolsas = parseInt(document.getElementById('ventaBolsas').value) || 1;
+            
+            if (!folio || !fecha) { alert('⚠️ Por favor completa folio y fecha'); return; }
+            if (serviciosActuales.length === 0 || serviciosActuales.some(s => !s.servicio || s.cantidad <= 0)) {
+                alert('⚠️ Por favor agrega al menos un servicio válido con cantidad');
+                return;
+            }
+            
+            const total = calcularTotalVenta();
+            if (total <= 0) { alert('⚠️ El total debe ser mayor a $0'); return; }
+            
+            if (data.inventario.bolsas < bolsas) {
+                if (!confirm(`⚠️ No hay suficientes bolsas en inventario (Stock: ${data.inventario.bolsas}).\n\n¿Continuar de todos modos?`)) return;
+            }
+            
+            const venta = {
+                id: Date.now(), folio, fecha,
+                cliente: clienteSeleccionado ? {
+                    id: clienteSeleccionado.id,
+                    nombre: clienteSeleccionado.nombre,
+                    telefono: clienteSeleccionado.telefono
+                } : {nombre: 'Cliente General', telefono: ''},
+                servicios: [...serviciosActuales],
+                total, estado, bolsasUsadas: bolsas
+            };
+            
+            data.ventas.push(venta);
+            data.config.ultimoFolio = parseInt(folio);
+            
+            if (clienteSeleccionado) {
+                const cliente = data.clientes.find(c => c.id === clienteSeleccionado.id);
+                if (cliente) {
+                    cliente.visitas++;
+                    cliente.totalGastado += total;
+                }
+            }
+            
+            data.inventario.bolsas -= bolsas;
+            registrarMovimientoInventario(data, 'Bolsas', -bolsas, `Venta Folio ${folio}`, 0);
+            
+            let totalKgLavado = 0;
+            let totalPrendasReforzador = 0;
+            
+            serviciosActuales.forEach(servicio => {
+                if (SERVICIOS_LAVADO.includes(servicio.servicio) && servicio.unidad === 'kg') {
+                    totalKgLavado += servicio.cantidad;
+                }
+                if (SERVICIOS_CON_REFORZADOR.includes(servicio.servicio) && (servicio.unidad === 'pieza' || servicio.unidad === 'par')) {
+                    totalPrendasReforzador += servicio.cantidad;
+                }
+            });
+            
+            if (totalKgLavado > 0) {
+                const jabonConsumido = totalKgLavado * data.config.jabonPorKg;
+                const suavizanteConsumido = totalKgLavado * data.config.suavizantePorKg;
+                data.inventario.jabon -= jabonConsumido;
+                data.inventario.suavizante -= suavizanteConsumido;
+                registrarMovimientoInventario(data, 'Jabón', -jabonConsumido, `Venta Folio ${folio} (${totalKgLavado}kg)`, 0);
+                registrarMovimientoInventario(data, 'Suavizante', -suavizanteConsumido, `Venta Folio ${folio} (${totalKgLavado}kg)`, 0);
+                const costoInsumos = (jabonConsumido * 0.15) + (suavizanteConsumido * 0.12);
+                data.gastos.push({
+                    id: Date.now() + Math.random(),
+                    fecha, concepto: `Insumos consumidos - ${totalKgLavado}kg`,
+                    monto: costoInsumos, categoria: 'Insumos'
+                });
+            }
+            
+            if (totalPrendasReforzador > 0) {
+                const reforzadorConsumido = totalPrendasReforzador * data.config.reforzadorPorPrenda;
+                data.inventario.reforzador -= reforzadorConsumido;
+                registrarMovimientoInventario(data, 'Reforzador', -reforzadorConsumido, `Venta Folio ${folio} (${totalPrendasReforzador} prendas)`, 0);
+                const costoReforzador = reforzadorConsumido * 0.20;
+                data.gastos.push({
+                    id: Date.now() + Math.random() + 0.5,
+                    fecha, concepto: `Reforzador consumido - ${totalPrendasReforzador} prendas`,
+                    monto: costoReforzador, categoria: 'Insumos'
+                });
+            }
+            
+            saveData(data);
+            if (imprimir) imprimirTicket(venta);
+            alert('✅ Venta registrada exitosamente!\n\nFolio: ' + folio + '\nTotal: $' + total.toFixed(2));
+            
+            document.getElementById('ventaFolio').value = String(data.config.ultimoFolio + 1).padStart(3, '0');
+            serviciosActuales = [];
+            clienteSeleccionado = null;
+            document.getElementById('listaServicios').innerHTML = '';
+            agregarServicio();
+            document.getElementById('infoCliente').classList.add('hidden');
+            document.getElementById('ventaClienteSelect').value = '';
+            document.getElementById('ventaEstado').value = 'Pendiente';
+            document.getElementById('ventaBolsas').value = 1;
+            updateInventarioDisplay();
+        }
+
+        // Inventario
+        function registrarMovimientoInventario(data, tipo, cantidad, concepto, costo) {
+            data.movimientosInventario.push({
+                id: Date.now() + Math.random(),
+                fecha: new Date().toISOString().split('T')[0],
+                tipo, cantidad, concepto, costo
+            });
+        }
+
+        function updateInventarioDisplay() {
+            const data = getData();
+            document.getElementById('stockJabon').textContent = Math.round(data.inventario.jabon);
+            document.getElementById('stockSuavizante').textContent = Math.round(data.inventario.suavizante);
+            document.getElementById('stockReforzador').textContent = Math.round(data.inventario.reforzador);
+            document.getElementById('stockBolsas').textContent = Math.round(data.inventario.bolsas);
+            document.getElementById('displayJabonPorKg').textContent = data.config.jabonPorKg;
+            document.getElementById('displaySuavizantePorKg').textContent = data.config.suavizantePorKg;
+            document.getElementById('displayReforzadorPorPrenda').textContent = data.config.reforzadorPorPrenda;
+            
+            document.getElementById('alertaJabon').classList.toggle('hidden', data.inventario.jabon >= 2000);
+            document.getElementById('alertaSuavizante').classList.toggle('hidden', data.inventario.suavizante >= 1000);
+            document.getElementById('alertaReforzador').classList.toggle('hidden', data.inventario.reforzador >= 500);
+            document.getElementById('alertaBolsas').classList.toggle('hidden', data.inventario.bolsas >= 20);
+        }
+
+        function agregarInsumo() {
+            const tipo = document.getElementById('insumoTipo').value;
+            const cantidad = parseFloat(document.getElementById('insumoCantidad').value);
+            const costo = parseFloat(document.getElementById('insumoCosto').value);
+            
+            if (!cantidad || cantidad <= 0 || !costo || costo <= 0) {
+                alert('⚠️ Por favor completa todos los campos correctamente');
+                return;
+            }
+            
+            const data = getData();
+            if (tipo === 'Jabón') data.inventario.jabon += cantidad;
+            else if (tipo === 'Suavizante') data.inventario.suavizante += cantidad;
+            else if (tipo === 'Reforzador') data.inventario.reforzador += cantidad;
+            else if (tipo === 'Bolsas') data.inventario.bolsas += cantidad;
+            
+            registrarMovimientoInventario(data, tipo, cantidad, `Compra de ${tipo}`, costo);
+            data.gastos.push({
+                id: Date.now(),
+                fecha: new Date().toISOString().split('T')[0],
+                concepto: `Compra de ${tipo} (${cantidad}${tipo === 'Bolsas' ? ' pzas' : ' ml'})`,
+                monto: costo, categoria: 'Insumos'
+            });
+            
+            saveData(data);
+            alert('✅ Insumo agregado correctamente!\n\n' + tipo + ': +' + cantidad + (tipo === 'Bolsas' ? ' pzas' : ' ml'));
+            document.getElementById('insumoCantidad').value = '';
+            document.getElementById('insumoCosto').value = '';
+            updateInventarioDisplay();
+            cargarHistorialInventario();
+        }
+
+        function descontarInsumoManual() {
+            const tipo = document.getElementById('insumoDescontarTipo').value;
+            const cantidad = parseFloat(document.getElementById('insumoDescontarCantidad').value);
+            const motivo = document.getElementById('insumoDescontarMotivo').value.trim();
+            
+            if (!cantidad || cantidad <= 0) { alert('⚠️ Por favor ingresa una cantidad válida'); return; }
+            if (!motivo) { alert('⚠️ Por favor especifica el motivo del descuento'); return; }
+            
+            const data = getData();
+            let stockActual = 0;
+            if (tipo === 'Jabón') stockActual = data.inventario.jabon;
+            else if (tipo === 'Suavizante') stockActual = data.inventario.suavizante;
+            else if (tipo === 'Reforzador') stockActual = data.inventario.reforzador;
+            else if (tipo === 'Bolsas') stockActual = data.inventario.bolsas;
+            
+            if (stockActual < cantidad) {
+                if (!confirm(`⚠️ Solo hay ${stockActual.toFixed(0)} ${tipo === 'Bolsas' ? 'pzas' : 'ml'} en inventario.\n\n¿Descontar de todos modos? (El stock quedará negativo)`)) return;
+            }
+            
+            if (!confirm(`¿Descontar ${cantidad} ${tipo === 'Bolsas' ? 'pzas' : 'ml'} de ${tipo}?\n\nMotivo: ${motivo}`)) return;
+            
+            if (tipo === 'Jabón') data.inventario.jabon -= cantidad;
+            else if (tipo === 'Suavizante') data.inventario.suavizante -= cantidad;
+            else if (tipo === 'Reforzador') data.inventario.reforzador -= cantidad;
+            else if (tipo === 'Bolsas') data.inventario.bolsas -= cantidad;
+            
+            registrarMovimientoInventario(data, tipo, -cantidad, `Ajuste manual: ${motivo}`, 0);
+            saveData(data);
+            alert('✅ Descuento realizado!\n\n' + tipo + ': -' + cantidad + (tipo === 'Bolsas' ? ' pzas' : ' ml'));
+            document.getElementById('insumoDescontarCantidad').value = '';
+            document.getElementById('insumoDescontarMotivo').value = '';
+            updateInventarioDisplay();
+            cargarHistorialInventario();
+        }
+
+        function cargarHistorialInventario() {
+            const data = getData();
+            const container = document.getElementById('historialInventario');
+            if (!data.movimientosInventario || data.movimientosInventario.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4 text-sm">No hay movimientos registrados</p>';
+                return;
+            }
+            
+            const ultimos = data.movimientosInventario.slice(-15).reverse();
+            let html = '';
+            ultimos.forEach(mov => {
+                const esIngreso = mov.cantidad > 0;
+                const colorClass = esIngreso ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200';
+                const iconoClass = esIngreso ? 'text-green-600' : 'text-red-600';
+                html += `
+                    <div class="text-sm p-3 rounded-lg border ${colorClass}">
+                        <div class="flex justify-between items-center">
+                            <div class="flex-1">
+                                <span class="font-semibold ${iconoClass}">${esIngreso ? '+' : ''}${mov.cantidad.toFixed(0)}</span>
+                                <span class="text-gray-700"> ${mov.tipo}</span>
+                                <span class="text-gray-500 text-xs ml-2">${mov.concepto}</span>
+                            </div>
+                            <span class="text-xs text-gray-500">${mov.fecha}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // Impresión
+        function imprimirTicket(venta) {
+            const ticket = document.getElementById('ticketPrint');
+            const data = getData();
+            let logoHTML = '';
+            if (data.config.logoBase64) {
+                logoHTML = `<div style="text-align: center; margin-bottom: 10px;"><img src="${data.config.logoBase64}" style="max-width: 150px; max-height: 80px; margin: 0 auto;"></div>`;
+            }
+            
+            let serviciosHTML = '';
+            venta.servicios.forEach(s => {
+                serviciosHTML += `${s.servicio}\n${s.cantidad} ${s.unidad} x $${s.precio.toFixed(2)}\nSubtotal: $${s.subtotal.toFixed(2)}\n--------------------------------\n`;
+            });
+            
+            ticket.innerHTML = `
+                <div class="ticket-thermal">
+                    ${logoHTML}
+                    <div style="text-align: center; margin-bottom: 10px;">
+                        <div style="font-size: 18px; font-weight: bold;">BUBBLE WASH</div>
+                        <div style="font-size: 12px;">Lavandería</div>
+                        <div style="font-size: 10px;">Teziutlán, Puebla</div>
+                    </div>
+                    <div style="border-top: 2px dashed #000; border-bottom: 2px dashed #000; padding: 5px 0; margin: 10px 0;">
+                        <div>Folio: ${venta.folio}</div>
+                        <div>Fecha: ${venta.fecha}</div>
+                        <div>Estado: ${venta.estado}</div>
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <div style="font-weight: bold;">Cliente:</div>
+                        <div>${venta.cliente.nombre}</div>
+                        ${venta.cliente.telefono ? `<div>Tel: ${venta.cliente.telefono}</div>` : ''}
+                    </div>
+                    <div style="border-top: 2px dashed #000; padding-top: 10px; margin-top: 10px;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">SERVICIOS:</div>
+                        <pre style="margin: 0; font-family: 'Courier New', monospace; font-size: 12px; white-space: pre-wrap;">${serviciosHTML}</pre>
+                    </div>
+                    <div style="border-top: 2px solid #000; padding-top: 10px; margin-top: 10px; font-size: 16px; font-weight: bold; text-align: right;">
+                        TOTAL: $${venta.total.toFixed(2)}
+                    </div>
+                    <div style="text-align: center; margin-top: 20px; font-size: 10px;">
+                        ¡Gracias por su preferencia!<br>Bubble Wash - Tu lavandería de confianza
+                    </div>
+                </div>
+            `;
+            ticket.style.display = 'block';
+            window.print();
+            ticket.style.display = 'none';
+        }
+
+        // Pedidos pendientes
+        function cargarPedidosPendientes() {
+            const data = getData();
+            const container = document.getElementById('listaPendientes');
+            const pendientes = data.ventas.filter(v => v.estado !== 'Entregado');
+            
+            if (pendientes.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No hay pedidos pendientes</p>';
+                return;
+            }
+            
+            let html = '';
+            pendientes.sort((a, b) => new Date(a.fecha) - new Date(b.fecha)).forEach(venta => {
+                const estadoColor = {
+                    'Pendiente': 'bg-yellow-100 text-yellow-800',
+                    'En Proceso': 'bg-blue-100 text-blue-800',
+                    'Listo': 'bg-green-100 text-green-800'
+                };
+                
+                html += `
+                    <div class="bg-white p-4 rounded-xl border-2 border-gray-200">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="font-bold text-gray-800 text-lg">Folio: ${venta.folio}</h3>
+                                <p class="text-sm text-gray-600">${venta.fecha} - ${venta.cliente.nombre}</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-sm font-semibold ${estadoColor[venta.estado] || 'bg-gray-100'}">${venta.estado}</span>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg mb-3">
+                            ${venta.servicios.map(s => `
+                                <div class="text-sm flex justify-between py-1">
+                                    <span>${s.servicio} (${s.cantidad} ${s.unidad})</span>
+                                    <span class="font-semibold">$${s.subtotal.toFixed(2)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p class="font-bold text-lg text-blue-600">Total: $${venta.total.toFixed(2)}</p>
+                            <div class="flex gap-2">
+                                <button onclick="cambiarEstadoPedido(${venta.id})" class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-semibold">Cambiar Estado</button>
+                                <button onclick="imprimirTicketById(${venta.id})" class="bg-green-500 text-white px-4 py-2 rounded-lg text-sm font-semibold">🖨️</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function cambiarEstadoPedido(ventaId) {
+            const data = getData();
+            const venta = data.ventas.find(v => v.id === ventaId);
+            if (!venta) return;
+            
+            const estados = ['Pendiente', 'En Proceso', 'Listo', 'Entregado'];
+            const estadoActual = estados.indexOf(venta.estado);
+            const nuevoEstado = estados[(estadoActual + 1) % estados.length];
+            venta.estado = nuevoEstado;
+            saveData(data);
+            cargarPedidosPendientes();
+            if (nuevoEstado === 'Entregado') alert('✅ Pedido marcado como Entregado!');
+        }
+
+        function imprimirTicketById(ventaId) {
+            const data = getData();
+            const venta = data.ventas.find(v => v.id === ventaId);
+            if (venta) imprimirTicket(venta);
+        }
+
+        // Gastos
+        function guardarGasto() {
+            const fecha = document.getElementById('gastoFecha').value;
+            const concepto = document.getElementById('gastoConcepto').value;
+            const monto = parseFloat(document.getElementById('gastoMonto').value);
+            const categoria = document.getElementById('gastoCategoria').value;
+            
+            if (!fecha || !concepto || !monto || monto <= 0) {
+                alert('⚠️ Por favor completa todos los campos correctamente');
+                return;
+            }
+            
+            const data = getData();
+            data.gastos.push({ id: Date.now(), fecha, concepto, monto, categoria });
+            saveData(data);
+            alert('✅ Gasto registrado exitosamente!\n\nMonto: $' + monto.toFixed(2));
+            document.getElementById('gastoConcepto').value = '';
+            document.getElementById('gastoMonto').value = '';
+        }
+
+        // Configuración
+        function guardarConfigConsumo() {
+            const jabonPorKg = parseInt(document.getElementById('configJabonPorKg').value) || 21;
+            const suavizantePorKg = parseInt(document.getElementById('configSuavizantePorKg').value) || 10;
+            const reforzadorPorPrenda = parseFloat(document.getElementById('configReforzadorPorPrenda').value) || 2;
+            
+            const data = getData();
+            data.config.jabonPorKg = jabonPorKg;
+            data.config.suavizantePorKg = suavizantePorKg;
+            data.config.reforzadorPorPrenda = reforzadorPorPrenda;
+            saveData(data);
+            updateInventarioDisplay();
+            alert('✅ Configuración guardada!\n\nJabón: ' + jabonPorKg + 'ml/kg\nSuavizante: ' + suavizantePorKg + 'ml/kg\nReforzador: ' + reforzadorPorPrenda + 'ml/prenda');
+        }
+
+        function descargarBackup() {
+            const data = getData();
+            const dataStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'bubble-wash-backup-' + new Date().toISOString().split('T')[0] + '.json';
+            link.click();
+            URL.revokeObjectURL(url);
+            alert('✅ Respaldo descargado correctamente!');
+        }
+
+        function restaurarBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!data.ventas || !data.gastos || !data.inventario || !data.config) {
+                        alert('❌ Archivo de respaldo inválido');
+                        return;
+                    }
+                    if (confirm('⚠️ ¿Restaurar este respaldo?\n\nEsto reemplazará todos los datos actuales.')) {
+                        saveData(data);
+                        alert('✅ Respaldo restaurado!\n\nRecargando...');
+                        location.reload();
+                    }
+                } catch (error) {
+                    alert('❌ Error al leer el archivo');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function cambiarPassword() {
+            const nuevaPass = document.getElementById('nuevaPass').value;
+            if (!nuevaPass || nuevaPass.length < 4) {
+                alert('⚠️ La contraseña debe tener al menos 4 caracteres');
+                return;
+            }
+            if (confirm('¿Cambiar la contraseña?')) {
+                const data = getData();
+                data.config.pass = nuevaPass;
+                saveData(data);
+                alert('✅ Contraseña actualizada');
+                document.getElementById('nuevaPass').value = '';
+            }
+        }
+
+        function resetearDatos() {
+            if (confirm('⚠️ ¿Eliminar TODOS los datos?\n\nNo se puede deshacer.')) {
+                if (confirm('Confirma: ¿Eliminar todo?')) {
+                    const initialData = {
+                        ventas: [], gastos: [], clientes: [],
+                        inventario: { jabon: 10000, suavizante: 5000, reforzador: 3000, bolsas: 100 },
+                        movimientosInventario: [],
+                        config: { user: 'admin', pass: 'admin', ultimoFolio: 0, jabonPorKg: 21, suavizantePorKg: 10, reforzadorPorPrenda: 2, logoBase64: null }
+                    };
+                    saveData(initialData);
+                    alert('✅ Datos eliminados.\n\nRecargando...');
+                    location.reload();
+                }
+            }
+        }
+
+        // Dashboard
+        function poblarFiltroMeses() {
+            const data = getData();
+            const meses = new Set();
+            [...data.ventas, ...data.gastos].forEach(item => meses.add(item.fecha.substring(0, 7)));
+            const select = document.getElementById('filtroMes');
+            select.innerHTML = '<option value="">Todos los meses</option>';
+            Array.from(meses).sort().reverse().forEach(mes => {
+                const option = document.createElement('option');
+                option.value = mes;
+                option.textContent = formatMes(mes);
+                select.appendChild(option);
+            });
+        }
+
+        function formatMes(mes) {
+            const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
+                          'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            const [year, month] = mes.split('-');
+            return meses[parseInt(month) - 1] + ' ' + year;
+        }
+
+        function updateDashboard() {
+            const data = getData();
+            const filtroMes = document.getElementById('filtroMes').value;
+            const hoy = new Date().toISOString().split('T')[0];
+            const mesActual = hoy.substring(0, 7);
+            
+            const ventasHoy = data.ventas.filter(v => v.fecha === hoy).reduce((sum, v) => sum + v.total, 0);
+            document.getElementById('ventasHoy').textContent = '$' + ventasHoy.toFixed(2);
+            
+            const ingresosMes = data.ventas.filter(v => v.fecha.startsWith(mesActual)).reduce((sum, v) => sum + v.total, 0);
+            const gastosMes = data.gastos.filter(g => g.fecha.startsWith(mesActual)).reduce((sum, g) => sum + g.monto, 0);
+            const utilidad = ingresosMes - gastosMes;
+            document.getElementById('utilidadMes').textContent = '$' + utilidad.toFixed(2);
+            
+            const gastoInsumos = data.gastos.filter(g => g.fecha.startsWith(mesActual) && g.categoria === 'Insumos').reduce((sum, g) => sum + g.monto, 0);
+            document.getElementById('gastoInsumos').textContent = '$' + gastoInsumos.toFixed(2);
+            
+            dibujarGrafica(data, filtroMes || mesActual);
+            actualizarTablaHistorial(data, filtroMes);
+        }
+
+        function dibujarGrafica(data, mes) {
+            const canvas = document.getElementById('chartMensual');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const ingresos = data.ventas.filter(v => v.fecha.startsWith(mes)).reduce((sum, v) => sum + v.total, 0);
+            const egresos = data.gastos.filter(g => g.fecha.startsWith(mes)).reduce((sum, g) => sum + g.monto, 0);
+            const maxVal = Math.max(ingresos, egresos, 1);
+            const barWidth = 80;
+            const spacing = 60;
+            const maxHeight = 150;
+            
+            const ingresosHeight = (ingresos / maxVal) * maxHeight;
+            ctx.fillStyle = '#10b981';
+            ctx.fillRect(spacing, 200 - ingresosHeight, barWidth, ingresosHeight);
+            ctx.fillStyle = '#000';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Ingresos', spacing + barWidth/2, 220);
+            ctx.fillText('$' + ingresos.toFixed(0), spacing + barWidth/2, 200 - ingresosHeight - 10);
+            
+            const egresosHeight = (egresos / maxVal) * maxHeight;
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(spacing + barWidth + 60, 200 - egresosHeight, barWidth, egresosHeight);
+            ctx.fillStyle = '#000';
+            ctx.fillText('Egresos', spacing + barWidth + 60 + barWidth/2, 220);
+            ctx.fillText('$' + egresos.toFixed(0), spacing + barWidth + 60 + barWidth/2, 200 - egresosHeight - 10);
+            
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText(formatMes(mes), canvas.width / 2, 20);
+        }
+
+        function actualizarTablaHistorial(data, filtroMes) {
+            const container = document.getElementById('historialTabla');
+            let transacciones = [
+                ...data.ventas.map(v => ({ ...v, tipo: 'Venta', monto: v.total, descripcion: `Folio ${v.folio} - ${v.cliente.nombre}` })),
+                ...data.gastos.map(g => ({ ...g, tipo: 'Gasto', descripcion: g.concepto }))
+            ];
+            
+            if (filtroMes) transacciones = transacciones.filter(t => t.fecha.startsWith(filtroMes));
+            transacciones.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+            transacciones = transacciones.slice(0, 20);
+            
+            if (transacciones.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No hay transacciones registradas</p>';
+                return;
+            }
+            
+            let html = '<table class="w-full text-sm"><thead><tr class="bg-gray-100"><th class="p-2 text-left">Fecha</th><th class="p-2 text-left">Tipo</th><th class="p-2 text-left">Descripción</th><th class="p-2 text-right">Monto</th></tr></thead><tbody>';
+            transacciones.forEach(t => {
+                const color = t.tipo === 'Venta' ? 'text-green-600' : 'text-red-600';
+                html += `<tr class="border-b">
+                    <td class="p-2">${t.fecha}</td>
+
+        // ========================================
+        // FUNCIONALIDADES HÍBRIDAS - PWA + GOOGLE SHEETS
+        // ========================================
+
+        // Configuración de Google Sheets
+        const GOOGLE_SHEETS_CONFIG = {
+            enabled: false, // Cambiar a true cuando tengas tu configuración
+            sheetId: 'TU_GOOGLE_SHEET_ID_AQUI',
+            apiKey: 'TU_API_KEY_AQUI',
+            ranges: {
+                ventas: 'Ventas!A2:H',
+                clientes: 'Clientes!A2:G',
+                inventario: 'Inventario!A2:E',
+                gastos: 'Gastos!A2:D'
+            }
+        };
+
+        // Estado de sincronización
+        let syncStatus = {
+            isSyncing: false,
+            lastSync: null,
+            pendingChanges: false
+        };
+
+        // Mostrar indicador de sincronización
+        function showSyncIndicator(status, message) {
+            let indicator = document.getElementById('syncIndicator');
+            if (!indicator) {
+                indicator = document.createElement('div');
+                indicator.id = 'syncIndicator';
+                indicator.className = 'sync-indicator';
+                document.body.appendChild(indicator);
+            }
+            
+            indicator.className = 'sync-indicator ' + status;
+            indicator.innerHTML = status === 'syncing' 
+                ? '<div class="sync-spinner"></div><span>' + message + '</span>'
+                : '<span>' + message + '</span>';
+            
+            if (status !== 'syncing') {
+                setTimeout(() => {
+                    indicator.style.opacity = '0';
+                    setTimeout(() => indicator.remove(), 300);
+                }, 3000);
+            }
+        }
+
+        // Función principal de sincronización
+        async function syncWithGoogleSheets() {
+            if (!GOOGLE_SHEETS_CONFIG.enabled) {
+                console.log('ℹ️ Sincronización con Google Sheets desactivada');
+                return;
+            }
+
+            if (syncStatus.isSyncing) {
+                console.log('⏳ Ya hay una sincronización en curso');
+                return;
+            }
+
+            if (!navigator.onLine) {
+                showSyncIndicator('error', '❌ Sin conexión a internet');
+                return;
+            }
+
+            try {
+                syncStatus.isSyncing = true;
+                showSyncIndicator('syncing', 'Sincronizando...');
+                
+                const data = getData();
+                
+                // Sincronizar cada tabla
+                await syncVentas(data.ventas);
+                await syncClientes(data.clientes);
+                await syncInventario(data.inventario);
+                await syncGastos(data.gastos);
+                
+                syncStatus.lastSync = new Date().toISOString();
+                syncStatus.pendingChanges = false;
+                localStorage.setItem('lastSync', syncStatus.lastSync);
+                
+                showSyncIndicator('success', '✅ Sincronizado correctamente');
+                console.log('✅ Sincronización completa:', syncStatus.lastSync);
+                
+            } catch (error) {
+                console.error('❌ Error en sincronización:', error);
+                showSyncIndicator('error', '❌ Error al sincronizar');
+                syncStatus.pendingChanges = true;
+            } finally {
+                syncStatus.isSyncing = false;
+            }
+        }
+
+        // Sincronizar ventas
+        async function syncVentas(ventas) {
+            const rows = ventas.map(v => [
+                v.folio,
+                v.fecha,
+                v.cliente.nombre,
+                v.cliente.telefono,
+                JSON.stringify(v.servicios),
+                v.total,
+                v.estado,
+                v.fechaEntrega || ''
+            ]);
+            
+            await updateGoogleSheet('ventas', rows);
+        }
+
+        // Sincronizar clientes
+        async function syncClientes(clientes) {
+            const rows = clientes.map(c => [
+                c.nombre,
+                c.telefono,
+                c.email || '',
+                c.direccion || '',
+                c.totalLavados || 0,
+                c.puntosLealtad || 0,
+                c.fechaRegistro || new Date().toISOString().split('T')[0]
+            ]);
+            
+            await updateGoogleSheet('clientes', rows);
+        }
+
+        // Sincronizar inventario
+        async function syncInventario(inventario) {
+            const rows = [
+                ['Jabón', inventario.jabon, 'ml', 500, 'Químico'],
+                ['Suavizante', inventario.suavizante, 'ml', 500, 'Químico'],
+                ['Reforzador', inventario.reforzador, 'ml', 300, 'Químico'],
+                ['Bolsas', inventario.bolsas, 'pzas', 20, 'Empaque']
+            ];
+            
+            await updateGoogleSheet('inventario', rows);
+        }
+
+        // Sincronizar gastos
+        async function syncGastos(gastos) {
+            const rows = gastos.map(g => [
+                g.fecha,
+                g.concepto,
+                g.categoria,
+                g.monto
+            ]);
+            
+            await updateGoogleSheet('gastos', rows);
+        }
+
+        // Actualizar Google Sheet
+        async function updateGoogleSheet(tipo, rows) {
+            const range = GOOGLE_SHEETS_CONFIG.ranges[tipo];
+            const url = `https://sheets.googleapis.com/v4/spreadsheets/${GOOGLE_SHEETS_CONFIG.sheetId}/values/${range}?valueInputOption=RAW&key=${GOOGLE_SHEETS_CONFIG.apiKey}`;
+            
+            const response = await fetch(url, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    values: rows
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error(`Error actualizando ${tipo}: ${response.statusText}`);
+            }
+            
+            console.log(`✅ ${tipo} sincronizado`);
+        }
+
+        // Sincronización automática
+        function startAutoSync() {
+            if (!GOOGLE_SHEETS_CONFIG.enabled) return;
+            
+            // Sincronizar cada 5 minutos si hay cambios pendientes
+            setInterval(() => {
+                if (navigator.onLine && syncStatus.pendingChanges && !syncStatus.isSyncing) {
+                    syncWithGoogleSheets();
+                }
+            }, 5 * 60 * 1000);
+            
+            // Sincronizar al reconectar
+            window.addEventListener('online', () => {
+                if (syncStatus.pendingChanges) {
+                    setTimeout(() => syncWithGoogleSheets(), 2000);
+                }
+            });
+        }
+
+        // Marcar cambios pendientes cuando se modifica algo
+        function markPendingChanges() {
+            syncStatus.pendingChanges = true;
+        }
+
+        // Override de saveData para marcar cambios
+        const originalSaveData = saveData;
+        saveData = function(data) {
+            originalSaveData(data);
+            markPendingChanges();
+        };
+
+        // ========================================
+        // INSTALACIÓN PWA
+        // ========================================
+        
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallPrompt();
+        });
+
+        function showInstallPrompt() {
+            const prompt = document.createElement('div');
+            prompt.className = 'install-prompt';
+            prompt.innerHTML = `
+                <div>
+                    <p class="font-bold mb-2">📱 ¡Instala Bubble Wash!</p>
+                    <p class="text-sm mb-4">Accede más rápido desde tu pantalla de inicio</p>
+                    <div class="flex gap-3 justify-center">
+                        <button onclick="installApp()" class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold">
+                            Instalar
+                        </button>
+                        <button onclick="dismissInstallPrompt()" class="bg-white/20 text-white px-6 py-2 rounded-lg">
+                            Más tarde
+                        </button>
+                    </div>
+                </div>
+            `;
+            prompt.style.display = 'block';
+            document.body.appendChild(prompt);
+        }
+
+        async function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(outcome === 'accepted' ? '✅ App instalada' : '❌ Instalación cancelada');
+                deferredPrompt = null;
+                dismissInstallPrompt();
+            }
+        }
+
+        function dismissInstallPrompt() {
+            const prompt = document.querySelector('.install-prompt');
+            if (prompt) prompt.remove();
+        }
+
+        // Registrar Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => {
+                        console.log('✅ Service Worker registrado:', reg.scope);
+                        
+                        // Verificar actualizaciones
+                        reg.addEventListener('updatefound', () => {
+                            const newWorker = reg.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    if (confirm('🆕 Nueva versión disponible. ¿Actualizar ahora?')) {
+                                        newWorker.postMessage({ type: 'SKIP_WAITING' });
+                                        window.location.reload();
+                                    }
+                                }
+                            });
+                        });
+                    })
+                    .catch(err => console.log('❌ Error registrando Service Worker:', err));
+            });
+        }
+
+        // Inicializar funcionalidades híbridas
+        window.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+            const loginPass = document.getElementById('loginPass');
+            if (loginPass) loginPass.addEventListener('keypress', function(e) { if (e.key === 'Enter') login(); });
+            const loginUser = document.getElementById('loginUser');
+            if (loginUser) loginUser.addEventListener('keypress', function(e) { if (e.key === 'Enter') login(); });
+            
+            // Iniciar auto-sync
+            startAutoSync();
+            
+            // Mostrar estado de conexión
+            window.addEventListener('online', () => {
+                showSyncIndicator('success', '✅ Conectado a internet');
+            });
+            
+            window.addEventListener('offline', () => {
+                showSyncIndicator('error', '⚠️ Sin conexión - Trabajando offline');
+            });
+            
+            // Cargar última sincronización
+            const lastSync = localStorage.getItem('lastSync');
+            if (lastSync) {
+                syncStatus.lastSync = lastSync;
+                console.log('📅 Última sincronización:', new Date(lastSync).toLocaleString());
+            }
+        });
+    </script>
+
+    <!-- Sección de Configuración de Sync (agregar en el área de Configuración) -->
+    <div id="syncConfigSection" style="display:none;">
+        <div class="card p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">☁️ Configuración de Sincronización</h2>
+            
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+                <p class="font-semibold text-blue-800">📌 Instrucciones</p>
+                <ol class="list-decimal list-inside text-sm text-blue-900 mt-2 space-y-1">
+                    <li>Crea un Google Sheet con las hojas: Ventas, Clientes, Inventario, Gastos</li>
+                    <li>Habilita la Google Sheets API en Google Cloud Console</li>
+                    <li>Obtén una API Key</li>
+                    <li>Copia el ID de tu Google Sheet (está en la URL)</li>
+                    <li>Pega los datos aquí abajo</li>
+                </ol>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Google Sheet ID</label>
+                    <input type="text" id="sheetIdInput" placeholder="1ABC..." class="w-full">
+                    <p class="text-xs text-gray-500 mt-1">Lo encuentras en la URL: docs.google.com/spreadsheets/d/<strong>ESTE_ES_EL_ID</strong>/edit</p>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">API Key</label>
+                    <input type="password" id="apiKeyInput" placeholder="AIza..." class="w-full">
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" id="enableSyncCheckbox" class="w-5 h-5">
+                    <label for="enableSyncCheckbox" class="font-semibold">Activar sincronización automática</label>
+                </div>
+
+                <button onclick="saveSyncConfig()" class="btn-primary text-white px-6 py-3 rounded-lg font-semibold">
+                    💾 Guardar Configuración
+                </button>
+
+                <div class="mt-6 pt-6 border-t">
+                    <h3 class="font-semibold mb-3">Estado de Sincronización</h3>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <p class="text-sm"><strong>Estado:</strong> <span id="syncStatusText">No configurado</span></p>
+                        <p class="text-sm mt-2"><strong>Última sincronización:</strong> <span id="lastSyncText">Nunca</span></p>
+                    </div>
+                    
+                    <button onclick="syncWithGoogleSheets()" class="mt-4 bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600">
+                        🔄 Sincronizar Ahora
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cambiar tabs de configuración
+        function showConfigTab(tab) {
+            document.getElementById('configTabContentGeneral').style.display = tab === 'general' ? 'block' : 'none';
+            document.getElementById('configTabContentSync').style.display = tab === 'sync' ? 'block' : 'none';
+            
+            document.getElementById('configTabGeneral').className = tab === 'general' 
+                ? 'px-4 py-2 bg-purple-100 text-purple-700 rounded-lg font-semibold whitespace-nowrap'
+                : 'px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-semibold whitespace-nowrap';
+            
+            document.getElementById('configTabSync').className = tab === 'sync' 
+                ? 'px-4 py-2 bg-purple-100 text-purple-700 rounded-lg font-semibold whitespace-nowrap'
+                : 'px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-semibold whitespace-nowrap';
+        }
+
+        function manualSync() {
+            syncWithGoogleSheets();
+        }
+
+        function saveSyncConfig() {
+            const sheetId = document.getElementById('sheetIdInput').value.trim();
+            const apiKey = document.getElementById('apiKeyInput').value.trim();
+            const enabled = document.getElementById('enableSyncCheckbox').checked;
+
+            if (enabled && (!sheetId || !apiKey)) {
+                alert('⚠️ Debes ingresar el Sheet ID y la API Key');
+                return;
+            }
+
+            GOOGLE_SHEETS_CONFIG.sheetId = sheetId;
+            GOOGLE_SHEETS_CONFIG.apiKey = apiKey;
+            GOOGLE_SHEETS_CONFIG.enabled = enabled;
+
+            // Guardar en localStorage
+            localStorage.setItem('syncConfig', JSON.stringify({
+                sheetId: sheetId,
+                apiKey: apiKey,
+                enabled: enabled
+            }));
+
+            alert('✅ Configuración guardada!\n\n' + (enabled ? 'La sincronización está activada.' : 'La sincronización está desactivada.'));
+            
+            if (enabled) {
+                syncWithGoogleSheets();
+            }
+        }
+
+        // Cargar configuración guardada
+        function loadSyncConfig() {
+            const saved = localStorage.getItem('syncConfig');
+            if (saved) {
+                const config = JSON.parse(saved);
+                GOOGLE_SHEETS_CONFIG.sheetId = config.sheetId;
+                GOOGLE_SHEETS_CONFIG.apiKey = config.apiKey;
+                GOOGLE_SHEETS_CONFIG.enabled = config.enabled;
+                
+                if (document.getElementById('sheetIdInput')) {
+                    document.getElementById('sheetIdInput').value = config.sheetId;
+                    document.getElementById('apiKeyInput').value = config.apiKey;
+                    document.getElementById('enableSyncCheckbox').checked = config.enabled;
+                }
+            }
+        }
+
+        // Actualizar estado de conexión
+        function updateConnectionStatus() {
+            const statusEl = document.getElementById('connectionStatus');
+            if (statusEl) {
+                statusEl.textContent = navigator.onLine ? '✅ Online' : '⚠️ Offline';
+                statusEl.className = navigator.onLine ? 'font-mono text-green-600' : 'font-mono text-orange-600';
+            }
+            
+            const syncStatusEl = document.getElementById('syncStatusText');
+            if (syncStatusEl && GOOGLE_SHEETS_CONFIG.enabled) {
+                syncStatusEl.textContent = GOOGLE_SHEETS_CONFIG.enabled ? '✅ Activada' : '⚠️ Desactivada';
+                syncStatusEl.className = GOOGLE_SHEETS_CONFIG.enabled ? 'font-mono text-green-600' : 'font-mono text-gray-600';
+            }
+            
+            const lastSyncEl = document.getElementById('lastSyncText');
+            if (lastSyncEl && syncStatus.lastSync) {
+                const date = new Date(syncStatus.lastSync);
+                lastSyncEl.textContent = date.toLocaleString('es-MX');
+            }
+        }
+
+        setInterval(updateConnectionStatus, 1000);
+
+        // Llamar al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSyncConfig();
+            updateConnectionStatus();
+        });
+    </script>
+</body>
+</html>
